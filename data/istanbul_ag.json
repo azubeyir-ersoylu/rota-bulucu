@@ -1,0 +1,1138 @@
+{
+ "aciklama": "İstanbul raylı sistem, metrobüs ve vapur ağı. İstasyon koordinatları İBB Açık Veri (Raylı Sistem İstasyon POI Verisi), metrobüs durakları İETT GTFS verisinden; vapur iskeleleri yaklaşık. Üreten: veri_hazirla.py",
+ "hat_turleri": {
+  "metro": {
+   "hiz_kmsa": 40,
+   "durak_bekleme_dk": 0.5
+  },
+  "banliyo": {
+   "hiz_kmsa": 55,
+   "durak_bekleme_dk": 0.75
+  },
+  "metrobus": {
+   "hiz_kmsa": 33,
+   "durak_bekleme_dk": 0.5
+  },
+  "tramvay": {
+   "hiz_kmsa": 20,
+   "durak_bekleme_dk": 0.5
+  },
+  "funikuler": {
+   "hiz_kmsa": 15,
+   "durak_bekleme_dk": 0.5
+  },
+  "vapur": {
+   "hiz_kmsa": 18,
+   "durak_bekleme_dk": 1.0
+  }
+ },
+ "hat_kivrim_katsayisi": 1.15,
+ "yurume": {
+  "hiz_kmsa": 4.5,
+  "kivrim_katsayisi": 1.3,
+  "max_mesafe_m": 700,
+  "aktarma_cezasi_dk": 1.5
+ },
+ "sefer_araligi_kaynak": "Metro/tramvay/füniküler: Metro İstanbul'un açıkladığı genel aralık (zirvede 3-4 dk, diğer saatlerde 6-12 dk) için gündüz ortalaması varsayıldı. Marmaray: merkez bölümde yaklaşık 8 dk (Halkalı-Gebze 15 dk + Ataköy-Pendik ek seferleri). Metrobüs: İETT GTFS'inde hafta içi 07-20 arası her yönde ~2.200 sefer (aralık < 1 dk); her seferin her duraktan geçmediği düşünülerek 1 dk alındı. Vapur: Şehir Hatları gündüz ortalaması varsayımı.",
+ "vapur": {
+  "sefer_araligi_dk": 20
+ },
+ "hatlar": {
+  "M1A": {
+   "ad": "Yenikapı - Atatürk Havalimanı",
+   "tur": "metro",
+   "duraklar": [
+    {
+     "ad": "Yenikapı",
+     "enlem": 41.005589,
+     "boylam": 28.950476
+    },
+    {
+     "ad": "Aksaray",
+     "enlem": 41.012008,
+     "boylam": 28.94809
+    },
+    {
+     "ad": "Emniyet-Fatih",
+     "enlem": 41.01761,
+     "boylam": 28.9396
+    },
+    {
+     "ad": "Topkapı-Ulubatlı",
+     "enlem": 41.024023,
+     "boylam": 28.930507
+    },
+    {
+     "ad": "Bayrampaşa-Maltepe",
+     "enlem": 41.034096,
+     "boylam": 28.920243
+    },
+    {
+     "ad": "Sağmalcılar",
+     "enlem": 41.040853,
+     "boylam": 28.907239
+    },
+    {
+     "ad": "Kocatepe",
+     "enlem": 41.048457,
+     "boylam": 28.89552
+    },
+    {
+     "ad": "Otogar",
+     "enlem": 41.040142,
+     "boylam": 28.894564
+    },
+    {
+     "ad": "Terazidere",
+     "enlem": 41.03033,
+     "boylam": 28.897956
+    },
+    {
+     "ad": "Davutpaşa-YTÜ",
+     "enlem": 41.020651,
+     "boylam": 28.900212
+    },
+    {
+     "ad": "Merter",
+     "enlem": 41.007644,
+     "boylam": 28.896181
+    },
+    {
+     "ad": "Zeytinburnu",
+     "enlem": 41.001699,
+     "boylam": 28.889656
+    },
+    {
+     "ad": "Bakırköy-İncirli",
+     "enlem": 40.99661,
+     "boylam": 28.875404
+    },
+    {
+     "ad": "Bahçelievler",
+     "enlem": 40.995351,
+     "boylam": 28.86307
+    },
+    {
+     "ad": "Ataköy-Şirinevler",
+     "enlem": 40.991348,
+     "boylam": 28.846086
+    },
+    {
+     "ad": "Yenibosna",
+     "enlem": 40.989313,
+     "boylam": 28.836708
+    },
+    {
+     "ad": "DTM-İstanbul Fuar Merkezi",
+     "enlem": 40.986644,
+     "boylam": 28.828554
+    },
+    {
+     "ad": "Atatürk Havalimanı",
+     "enlem": 40.979541,
+     "boylam": 28.821128
+    }
+   ],
+   "sefer_araligi_dk": 5
+  },
+  "M2": {
+   "ad": "Yenikapı - Hacıosman",
+   "tur": "metro",
+   "duraklar": [
+    {
+     "ad": "Yenikapı",
+     "enlem": 41.005586,
+     "boylam": 28.95142
+    },
+    {
+     "ad": "Vezneciler",
+     "enlem": 41.012265,
+     "boylam": 28.959835
+    },
+    {
+     "ad": "Haliç",
+     "enlem": 41.022435,
+     "boylam": 28.966422
+    },
+    {
+     "ad": "Şişhane",
+     "enlem": 41.028291,
+     "boylam": 28.972849
+    },
+    {
+     "ad": "Taksim",
+     "enlem": 41.038157,
+     "boylam": 28.985659
+    },
+    {
+     "ad": "Osmanbey",
+     "enlem": 41.052493,
+     "boylam": 28.987415
+    },
+    {
+     "ad": "Şişli-Mecidiyeköy",
+     "enlem": 41.064505,
+     "boylam": 28.992674
+    },
+    {
+     "ad": "Gayrettepe",
+     "enlem": 41.068999,
+     "boylam": 29.010924
+    },
+    {
+     "ad": "Levent",
+     "enlem": 41.076772,
+     "boylam": 29.013692
+    },
+    {
+     "ad": "4. Levent",
+     "enlem": 41.086006,
+     "boylam": 29.007094
+    },
+    {
+     "ad": "Sanayi Mahallesi",
+     "enlem": 41.094342,
+     "boylam": 29.005166
+    },
+    {
+     "ad": "İTÜ-Ayazağa",
+     "enlem": 41.108093,
+     "boylam": 29.020799
+    },
+    {
+     "ad": "Atatürk Oto Sanayi",
+     "enlem": 41.118256,
+     "boylam": 29.024194
+    },
+    {
+     "ad": "Darüşşafaka",
+     "enlem": 41.12958,
+     "boylam": 29.025129
+    },
+    {
+     "ad": "Hacıosman",
+     "enlem": 41.139773,
+     "boylam": 29.030436
+    }
+   ],
+   "sefer_araligi_dk": 4
+  },
+  "M4": {
+   "ad": "Kadıköy - Sabiha Gökçen Havalimanı",
+   "tur": "metro",
+   "duraklar": [
+    {
+     "ad": "Kadıköy",
+     "enlem": 40.990406,
+     "boylam": 29.021955
+    },
+    {
+     "ad": "Ayrılık Çeşmesi",
+     "enlem": 41.0001,
+     "boylam": 29.030316
+    },
+    {
+     "ad": "Acıbadem",
+     "enlem": 41.0023,
+     "boylam": 29.044587
+    },
+    {
+     "ad": "Ünalan",
+     "enlem": 40.998174,
+     "boylam": 29.059885
+    },
+    {
+     "ad": "Göztepe",
+     "enlem": 40.994046,
+     "boylam": 29.070726
+    },
+    {
+     "ad": "Yenisahra",
+     "enlem": 40.984729,
+     "boylam": 29.090388
+    },
+    {
+     "ad": "Kozyatağı",
+     "enlem": 40.975223,
+     "boylam": 29.099693
+    },
+    {
+     "ad": "Bostancı",
+     "enlem": 40.964578,
+     "boylam": 29.10535
+    },
+    {
+     "ad": "Küçükyalı",
+     "enlem": 40.94905,
+     "boylam": 29.121854
+    },
+    {
+     "ad": "Maltepe",
+     "enlem": 40.935819,
+     "boylam": 29.13956
+    },
+    {
+     "ad": "Huzurevi",
+     "enlem": 40.929943,
+     "boylam": 29.147008
+    },
+    {
+     "ad": "Gülsuyu",
+     "enlem": 40.923819,
+     "boylam": 29.154623
+    },
+    {
+     "ad": "Esenkent",
+     "enlem": 40.920883,
+     "boylam": 29.166349
+    },
+    {
+     "ad": "Hastane-Adliye",
+     "enlem": 40.91617,
+     "boylam": 29.178772
+    },
+    {
+     "ad": "Soğanlık",
+     "enlem": 40.913288,
+     "boylam": 29.192398
+    },
+    {
+     "ad": "Kartal",
+     "enlem": 40.906645,
+     "boylam": 29.211384
+    },
+    {
+     "ad": "Yakacık-Adnan Kahveci",
+     "enlem": 40.896729,
+     "boylam": 29.227198
+    },
+    {
+     "ad": "Pendik",
+     "enlem": 40.888724,
+     "boylam": 29.238528
+    },
+    {
+     "ad": "Tavşantepe",
+     "enlem": 40.882088,
+     "boylam": 29.248837
+    },
+    {
+     "ad": "Fevzi Çakmak",
+     "enlem": 40.888642,
+     "boylam": 29.262404
+    },
+    {
+     "ad": "Yayalar",
+     "enlem": 40.903741,
+     "boylam": 29.275119
+    },
+    {
+     "ad": "Kurtköy",
+     "enlem": 40.910134,
+     "boylam": 29.296283
+    },
+    {
+     "ad": "Sabiha Gökçen Havalimanı",
+     "enlem": 40.906545,
+     "boylam": 29.311424
+    }
+   ],
+   "sefer_araligi_dk": 5
+  },
+  "M5": {
+   "ad": "Üsküdar - Çekmeköy",
+   "tur": "metro",
+   "duraklar": [
+    {
+     "ad": "Üsküdar",
+     "enlem": 41.025297,
+     "boylam": 29.012816
+    },
+    {
+     "ad": "Fıstıkağacı",
+     "enlem": 41.028254,
+     "boylam": 29.028845
+    },
+    {
+     "ad": "Bağlarbaşı",
+     "enlem": 41.021915,
+     "boylam": 29.036414
+    },
+    {
+     "ad": "Altunizade",
+     "enlem": 41.021954,
+     "boylam": 29.048291
+    },
+    {
+     "ad": "Kısıklı",
+     "enlem": 41.022183,
+     "boylam": 29.062083
+    },
+    {
+     "ad": "Bulgurlu",
+     "enlem": 41.016344,
+     "boylam": 29.076244
+    },
+    {
+     "ad": "Ümraniye",
+     "enlem": 41.024624,
+     "boylam": 29.084781
+    },
+    {
+     "ad": "Çarşı",
+     "enlem": 41.025943,
+     "boylam": 29.097319
+    },
+    {
+     "ad": "Yamanevler",
+     "enlem": 41.024155,
+     "boylam": 29.108778
+    },
+    {
+     "ad": "Çakmak",
+     "enlem": 41.021541,
+     "boylam": 29.118381
+    },
+    {
+     "ad": "Ihlamurkuyu",
+     "enlem": 41.019717,
+     "boylam": 29.13047
+    },
+    {
+     "ad": "Altınşehir",
+     "enlem": 41.016542,
+     "boylam": 29.140562
+    },
+    {
+     "ad": "İmam Hatip Lisesi",
+     "enlem": 41.015963,
+     "boylam": 29.151519
+    },
+    {
+     "ad": "Dudullu",
+     "enlem": 41.015267,
+     "boylam": 29.162354
+    },
+    {
+     "ad": "Necip Fazıl",
+     "enlem": 41.016079,
+     "boylam": 29.179206
+    },
+    {
+     "ad": "Çekmeköy",
+     "enlem": 41.014563,
+     "boylam": 29.189208
+    }
+   ],
+   "sefer_araligi_dk": 5
+  },
+  "M6": {
+   "ad": "Levent - Boğaziçi Ü./Hisarüstü",
+   "tur": "metro",
+   "duraklar": [
+    {
+     "ad": "Levent",
+     "enlem": 41.075508,
+     "boylam": 29.014527
+    },
+    {
+     "ad": "Nispetiye",
+     "enlem": 41.077311,
+     "boylam": 29.024249
+    },
+    {
+     "ad": "Etiler",
+     "enlem": 41.082344,
+     "boylam": 29.037541
+    },
+    {
+     "ad": "Boğaziçi Ü.-Hisarüstü",
+     "enlem": 41.085351,
+     "boylam": 29.045571
+    }
+   ],
+   "sefer_araligi_dk": 6
+  },
+  "MARMARAY": {
+   "ad": "Marmaray (Halkalı - Gebze)",
+   "tur": "banliyo",
+   "duraklar": [
+    {
+     "ad": "Halkalı",
+     "enlem": 41.017824,
+     "boylam": 28.7664
+    },
+    {
+     "ad": "Mustafa Kemal",
+     "enlem": 41.006262,
+     "boylam": 28.773927
+    },
+    {
+     "ad": "Küçükçekmece",
+     "enlem": 40.988524,
+     "boylam": 28.772942
+    },
+    {
+     "ad": "Florya",
+     "enlem": 40.972961,
+     "boylam": 28.787473
+    },
+    {
+     "ad": "Florya Akvaryum",
+     "enlem": 40.967766,
+     "boylam": 28.797028
+    },
+    {
+     "ad": "Yeşilköy",
+     "enlem": 40.962653,
+     "boylam": 28.824893
+    },
+    {
+     "ad": "Yeşilyurt",
+     "enlem": 40.965469,
+     "boylam": 28.837275
+    },
+    {
+     "ad": "Ataköy",
+     "enlem": 40.980216,
+     "boylam": 28.856224
+    },
+    {
+     "ad": "Bakırköy",
+     "enlem": 40.980242,
+     "boylam": 28.872332
+    },
+    {
+     "ad": "Yenimahalle",
+     "enlem": 40.981733,
+     "boylam": 28.881055
+    },
+    {
+     "ad": "Zeytinburnu",
+     "enlem": 40.985878,
+     "boylam": 28.905444
+    },
+    {
+     "ad": "Kazlıçeşme",
+     "enlem": 40.992686,
+     "boylam": 28.916878
+    },
+    {
+     "ad": "Yenikapı",
+     "enlem": 41.00502,
+     "boylam": 28.950827
+    },
+    {
+     "ad": "Sirkeci",
+     "enlem": 41.013584,
+     "boylam": 28.977125
+    },
+    {
+     "ad": "Üsküdar",
+     "enlem": 41.0257,
+     "boylam": 29.013522
+    },
+    {
+     "ad": "Ayrılık Çeşmesi",
+     "enlem": 41.000077,
+     "boylam": 29.030124
+    },
+    {
+     "ad": "Söğütlüçeşme",
+     "enlem": 40.990902,
+     "boylam": 29.037628
+    },
+    {
+     "ad": "Feneryolu",
+     "enlem": 40.978696,
+     "boylam": 29.049008
+    },
+    {
+     "ad": "Göztepe",
+     "enlem": 40.979165,
+     "boylam": 29.062559
+    },
+    {
+     "ad": "Erenköy",
+     "enlem": 40.971409,
+     "boylam": 29.076473
+    },
+    {
+     "ad": "Suadiye",
+     "enlem": 40.960475,
+     "boylam": 29.084419
+    },
+    {
+     "ad": "Bostancı",
+     "enlem": 40.9538,
+     "boylam": 29.095059
+    },
+    {
+     "ad": "Küçükyalı",
+     "enlem": 40.946257,
+     "boylam": 29.106822
+    },
+    {
+     "ad": "İdealtepe",
+     "enlem": 40.937807,
+     "boylam": 29.114256
+    },
+    {
+     "ad": "Süreyya Plajı",
+     "enlem": 40.92683,
+     "boylam": 29.124205
+    },
+    {
+     "ad": "Maltepe",
+     "enlem": 40.920646,
+     "boylam": 29.133526
+    },
+    {
+     "ad": "Cevizli",
+     "enlem": 40.910015,
+     "boylam": 29.156045
+    },
+    {
+     "ad": "Atalar",
+     "enlem": 40.898588,
+     "boylam": 29.169454
+    },
+    {
+     "ad": "Başak",
+     "enlem": 40.890559,
+     "boylam": 29.177353
+    },
+    {
+     "ad": "Kartal",
+     "enlem": 40.888613,
+     "boylam": 29.19119
+    },
+    {
+     "ad": "Yunus",
+     "enlem": 40.884505,
+     "boylam": 29.210535
+    },
+    {
+     "ad": "Pendik",
+     "enlem": 40.880207,
+     "boylam": 29.231672
+    },
+    {
+     "ad": "Kaynarca",
+     "enlem": 40.871303,
+     "boylam": 29.256034
+    },
+    {
+     "ad": "Tersane",
+     "enlem": 40.860977,
+     "boylam": 29.273364
+    },
+    {
+     "ad": "Güzelyalı",
+     "enlem": 40.856855,
+     "boylam": 29.283496
+    },
+    {
+     "ad": "Aydıntepe",
+     "enlem": 40.852289,
+     "boylam": 29.293166
+    },
+    {
+     "ad": "İçmeler",
+     "enlem": 40.845651,
+     "boylam": 29.300061
+    },
+    {
+     "ad": "Tuzla",
+     "enlem": 40.829952,
+     "boylam": 29.32236
+    },
+    {
+     "ad": "Çayırova",
+     "enlem": 40.810377,
+     "boylam": 29.347446
+    },
+    {
+     "ad": "Fatih",
+     "enlem": 40.80751,
+     "boylam": 29.363855
+    },
+    {
+     "ad": "Osmangazi",
+     "enlem": 40.799228,
+     "boylam": 29.380038
+    },
+    {
+     "ad": "Darıca",
+     "enlem": 40.791345,
+     "boylam": 29.391975
+    },
+    {
+     "ad": "Gebze",
+     "enlem": 40.784064,
+     "boylam": 29.409966
+    }
+   ],
+   "sefer_araligi_dk": 8
+  },
+  "T1": {
+   "ad": "Kabataş - Bağcılar",
+   "tur": "tramvay",
+   "duraklar": [
+    {
+     "ad": "Kabataş",
+     "enlem": 41.03426,
+     "boylam": 28.99252
+    },
+    {
+     "ad": "Fındıklı",
+     "enlem": 41.031453,
+     "boylam": 28.989442
+    },
+    {
+     "ad": "Tophane",
+     "enlem": 41.026991,
+     "boylam": 28.980867
+    },
+    {
+     "ad": "Karaköy",
+     "enlem": 41.022115,
+     "boylam": 28.974688
+    },
+    {
+     "ad": "Eminönü",
+     "enlem": 41.017475,
+     "boylam": 28.973214
+    },
+    {
+     "ad": "Sirkeci",
+     "enlem": 41.015179,
+     "boylam": 28.975894
+    },
+    {
+     "ad": "Gülhane",
+     "enlem": 41.012163,
+     "boylam": 28.978424
+    },
+    {
+     "ad": "Sultanahmet",
+     "enlem": 41.008087,
+     "boylam": 28.975587
+    },
+    {
+     "ad": "Çemberlitaş",
+     "enlem": 41.008435,
+     "boylam": 28.97113
+    },
+    {
+     "ad": "Beyazıt-Kapalıçarşı",
+     "enlem": 41.009067,
+     "boylam": 28.966698
+    },
+    {
+     "ad": "Laleli-Üniversite",
+     "enlem": 41.009585,
+     "boylam": 28.95979
+    },
+    {
+     "ad": "Aksaray",
+     "enlem": 41.009592,
+     "boylam": 28.953864
+    },
+    {
+     "ad": "Yusufpaşa",
+     "enlem": 41.009997,
+     "boylam": 28.947121
+    },
+    {
+     "ad": "Haseki",
+     "enlem": 41.010708,
+     "boylam": 28.944297
+    },
+    {
+     "ad": "Fındıkzade",
+     "enlem": 41.012355,
+     "boylam": 28.939149
+    },
+    {
+     "ad": "Çapa-Şehremini",
+     "enlem": 41.015882,
+     "boylam": 28.932031
+    },
+    {
+     "ad": "Pazartekke",
+     "enlem": 41.018264,
+     "boylam": 28.927157
+    },
+    {
+     "ad": "Topkapı",
+     "enlem": 41.019228,
+     "boylam": 28.919451
+    },
+    {
+     "ad": "Cevizlibağ",
+     "enlem": 41.015954,
+     "boylam": 28.911578
+    },
+    {
+     "ad": "Merkezefendi",
+     "enlem": 41.01039,
+     "boylam": 28.909505
+    },
+    {
+     "ad": "Seyitnizam",
+     "enlem": 41.007844,
+     "boylam": 28.909346
+    },
+    {
+     "ad": "Akşemsettin",
+     "enlem": 41.004213,
+     "boylam": 28.907517
+    },
+    {
+     "ad": "Zeytinburnu",
+     "enlem": 41.001484,
+     "boylam": 28.890296
+    },
+    {
+     "ad": "Mehmet Akif",
+     "enlem": 41.0058,
+     "boylam": 28.881681
+    },
+    {
+     "ad": "Merter Tekstil Merkezi",
+     "enlem": 41.011558,
+     "boylam": 28.880759
+    },
+    {
+     "ad": "Güngören",
+     "enlem": 41.015209,
+     "boylam": 28.877513
+    },
+    {
+     "ad": "Akıncılar",
+     "enlem": 41.017335,
+     "boylam": 28.871035
+    },
+    {
+     "ad": "Soğanlı",
+     "enlem": 41.020967,
+     "boylam": 28.867084
+    },
+    {
+     "ad": "Yavuz Selim Camii",
+     "enlem": 41.02382,
+     "boylam": 28.863656
+    },
+    {
+     "ad": "Güneştepe",
+     "enlem": 41.028993,
+     "boylam": 28.860954
+    },
+    {
+     "ad": "Bağcılar",
+     "enlem": 41.033085,
+     "boylam": 28.860651
+    }
+   ],
+   "sefer_araligi_dk": 5
+  },
+  "F1": {
+   "ad": "Taksim - Kabataş Füniküleri",
+   "tur": "funikuler",
+   "duraklar": [
+    {
+     "ad": "Taksim",
+     "enlem": 41.036611,
+     "boylam": 28.986995
+    },
+    {
+     "ad": "Kabataş",
+     "enlem": 41.03398,
+     "boylam": 28.99203
+    }
+   ],
+   "sefer_araligi_dk": 4
+  },
+  "METROBUS": {
+   "ad": "Metrobüs (Söğütlüçeşme - Beylikdüzü)",
+   "tur": "metrobus",
+   "duraklar": [
+    {
+     "ad": "Söğütlüçeşme",
+     "enlem": 40.991647,
+     "boylam": 29.037637
+    },
+    {
+     "ad": "Fikirtepe",
+     "enlem": 40.993649,
+     "boylam": 29.046611
+    },
+    {
+     "ad": "Uzunçayır",
+     "enlem": 40.998361,
+     "boylam": 29.055874
+    },
+    {
+     "ad": "Acıbadem",
+     "enlem": 41.014101,
+     "boylam": 29.057917
+    },
+    {
+     "ad": "Altunizade",
+     "enlem": 41.021098,
+     "boylam": 29.048974
+    },
+    {
+     "ad": "Burhaniye",
+     "enlem": 41.032006,
+     "boylam": 29.046943
+    },
+    {
+     "ad": "15 Temmuz Şehitler Köprüsü",
+     "enlem": 41.036432,
+     "boylam": 29.043884
+    },
+    {
+     "ad": "Zincirlikuyu",
+     "enlem": 41.066233,
+     "boylam": 29.014362
+    },
+    {
+     "ad": "Mecidiyeköy",
+     "enlem": 41.066778,
+     "boylam": 28.992351
+    },
+    {
+     "ad": "Çağlayan",
+     "enlem": 41.067342,
+     "boylam": 28.981685
+    },
+    {
+     "ad": "Okmeydanı Hastane",
+     "enlem": 41.06743,
+     "boylam": 28.976697
+    },
+    {
+     "ad": "Darülaceze-Perpa",
+     "enlem": 41.06242,
+     "boylam": 28.967833
+    },
+    {
+     "ad": "Okmeydanı",
+     "enlem": 41.056604,
+     "boylam": 28.961378
+    },
+    {
+     "ad": "Halıcıoğlu",
+     "enlem": 41.049118,
+     "boylam": 28.94677
+    },
+    {
+     "ad": "Ayvansaray-Eyüpsultan",
+     "enlem": 41.039265,
+     "boylam": 28.938211
+    },
+    {
+     "ad": "Edirnekapı",
+     "enlem": 41.034303,
+     "boylam": 28.931136
+    },
+    {
+     "ad": "Bayrampaşa-Maltepe",
+     "enlem": 41.023803,
+     "boylam": 28.921322
+    },
+    {
+     "ad": "Topkapı-Şehit Mustafa Cambaz",
+     "enlem": 41.020427,
+     "boylam": 28.917531
+    },
+    {
+     "ad": "Cevizlibağ",
+     "enlem": 41.017495,
+     "boylam": 28.912753
+    },
+    {
+     "ad": "Merter",
+     "enlem": 41.008113,
+     "boylam": 28.898134
+    },
+    {
+     "ad": "Zeytinburnu",
+     "enlem": 41.003709,
+     "boylam": 28.891589
+    },
+    {
+     "ad": "İncirli",
+     "enlem": 40.998315,
+     "boylam": 28.874284
+    },
+    {
+     "ad": "Bahçelievler",
+     "enlem": 40.995191,
+     "boylam": 28.863987
+    },
+    {
+     "ad": "Şirinevler",
+     "enlem": 40.991674,
+     "boylam": 28.847101
+    },
+    {
+     "ad": "Yenibosna",
+     "enlem": 40.992573,
+     "boylam": 28.831915
+    },
+    {
+     "ad": "Sefaköy",
+     "enlem": 40.998851,
+     "boylam": 28.799027
+    },
+    {
+     "ad": "Beşyol",
+     "enlem": 40.9946,
+     "boylam": 28.794982
+    },
+    {
+     "ad": "Florya",
+     "enlem": 40.987045,
+     "boylam": 28.789441
+    },
+    {
+     "ad": "Cennet Mahallesi",
+     "enlem": 40.985327,
+     "boylam": 28.782785
+    },
+    {
+     "ad": "Küçükçekmece",
+     "enlem": 40.986496,
+     "boylam": 28.770556
+    },
+    {
+     "ad": "İBB Sosyal Tesisleri",
+     "enlem": 40.978285,
+     "boylam": 28.745754
+    },
+    {
+     "ad": "Şükrübey",
+     "enlem": 40.979498,
+     "boylam": 28.732946
+    },
+    {
+     "ad": "Avcılar Merkez Üniversite Kampüsü",
+     "enlem": 40.983182,
+     "boylam": 28.726734
+    },
+    {
+     "ad": "Cihangir-Üniversite Mahallesi",
+     "enlem": 40.990542,
+     "boylam": 28.714053
+    },
+    {
+     "ad": "Mustafa Kemal Paşa",
+     "enlem": 40.99456,
+     "boylam": 28.707085
+    },
+    {
+     "ad": "Saadetdere Mahallesi",
+     "enlem": 40.99979,
+     "boylam": 28.693571
+    },
+    {
+     "ad": "Haramidere Sanayi",
+     "enlem": 41.004167,
+     "boylam": 28.685491
+    },
+    {
+     "ad": "Haramidere",
+     "enlem": 41.006026,
+     "boylam": 28.673734
+    },
+    {
+     "ad": "Güzelyurt",
+     "enlem": 41.006483,
+     "boylam": 28.666029
+    },
+    {
+     "ad": "Beylikdüzü",
+     "enlem": 41.009511,
+     "boylam": 28.65741
+    },
+    {
+     "ad": "Beylikdüzü Belediye",
+     "enlem": 41.012174,
+     "boylam": 28.650326
+    },
+    {
+     "ad": "Cumhuriyet Mahallesi",
+     "enlem": 41.015177,
+     "boylam": 28.6424
+    },
+    {
+     "ad": "Beykent",
+     "enlem": 41.019347,
+     "boylam": 28.631459
+    },
+    {
+     "ad": "Beylikdüzü Sondurak",
+     "enlem": 41.022886,
+     "boylam": 28.624202
+    }
+   ],
+   "sefer_araligi_dk": 1
+  }
+ },
+ "iskeleler": [
+  {
+   "ad": "Kadıköy İskelesi",
+   "enlem": 40.9925,
+   "boylam": 29.023
+  },
+  {
+   "ad": "Karaköy İskelesi",
+   "enlem": 41.0215,
+   "boylam": 28.9765
+  },
+  {
+   "ad": "Eminönü İskelesi",
+   "enlem": 41.018,
+   "boylam": 28.973
+  },
+  {
+   "ad": "Üsküdar İskelesi",
+   "enlem": 41.027,
+   "boylam": 29.013
+  },
+  {
+   "ad": "Beşiktaş İskelesi",
+   "enlem": 41.0415,
+   "boylam": 29.006
+  }
+ ],
+ "vapur_seferleri": [
+  [
+   "Kadıköy İskelesi",
+   "Karaköy İskelesi"
+  ],
+  [
+   "Kadıköy İskelesi",
+   "Eminönü İskelesi"
+  ],
+  [
+   "Kadıköy İskelesi",
+   "Beşiktaş İskelesi"
+  ],
+  [
+   "Üsküdar İskelesi",
+   "Eminönü İskelesi"
+  ],
+  [
+   "Üsküdar İskelesi",
+   "Karaköy İskelesi"
+  ],
+  [
+   "Üsküdar İskelesi",
+   "Beşiktaş İskelesi"
+  ]
+ ]
+}

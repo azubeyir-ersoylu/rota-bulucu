@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rota Bulucu · İstanbul</title>
+<!-- Leaflet 1.9.4 projeyle birlikte geliyor (web/leaflet) -->
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script src="leaflet/leaflet.js"></script>
+<style>
+  :root { --bg:#ffffff; --fg:#1d2330; --muted:#6b7280; --line:#e5e7eb; --accent:#d63a2f; --soft:#f6f7f9; }
+  * { box-sizing:border-box; }
+  html { color-scheme:light; background:#fff; }
+  input, select, button, textarea { color:var(--fg); }
+  input::placeholder { color:#8a919c; opacity:1; }
+  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); }
+  #uygulama { display:flex; height:100vh; }
+  #panel { width:440px; min-width:440px; height:100%; overflow-y:auto; background:var(--bg); border-right:1px solid var(--line);
+           padding:18px 18px 30px; z-index:2; overflow-x:hidden; }
+  #harita { flex:1; height:100%; background:#bfe3ee; }
+  #yukleniyor { position:fixed; inset:0; z-index:5000; display:none; align-items:center; justify-content:center; background:rgba(255,255,255,.92); }
+  #yukleniyor .kutu { max-width:420px; text-align:center; padding:24px; }
+  #yukleniyor .cubuk { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-top:14px; }
+  #yukleniyor .cubuk div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  @media (max-width: 800px) { #uygulama { flex-direction:column-reverse; } #panel { width:100%; min-width:0; height:auto; max-height:55vh; } #harita { min-height:45vh; } }
+  h1 { font-size:22px; margin:0; letter-spacing:-.3px; }
+  h1 span { color:var(--accent); }
+  .alt { color:var(--muted); font-size:13px; margin:4px 0 16px; }
+  .arama { position:relative; display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .nokta { width:12px; height:12px; border-radius:50%; flex:none; }
+  .arama input { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; background:var(--soft); color:var(--fg); }
+  .arama input:focus { outline:2px solid #c7d2fe; background:#fff; }
+  .oneriler { position:absolute; left:20px; right:0; top:42px; background:#fff; border:1px solid var(--line); border-radius:8px;
+              box-shadow:0 8px 24px rgba(0,0,0,.12); z-index:1000; display:none; max-height:280px; overflow-y:auto; }
+  .oneriler div { padding:8px 12px; cursor:pointer; font-size:14px; }
+  .oneriler div:hover, .oneriler div.aktif { background:#eef2ff; }
+  .satir { display:flex; gap:8px; align-items:center; margin:10px 0 6px; }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:#fff; padding:9px 12px; }
+  button.ana { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; flex:1; }
+  button.ana:hover { filter:brightness(.95); }
+  select { font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--fg); }
+  .ipucu { font-size:12px; color:var(--muted); margin:2px 0 14px; }
+  .hata { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:10px; border-radius:8px; font-size:14px; }
+  .kart { border:1px solid var(--line); border-radius:12px; padding:14px; margin-top:14px; }
+  .buyuk { font-size:30px; font-weight:700; letter-spacing:-.5px; }
+  .ozet { color:var(--muted); font-size:14px; }
+  .adimlar { margin:12px 0 0; padding:0; list-style:none; }
+  .adimlar li { display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line); font-size:14px; align-items:flex-start; }
+  .adimlar li:first-child { border-top:none; }
+  .rozet { display:inline-block; min-width:62px; text-align:center; color:#fff; font-weight:700; font-size:12px; border-radius:6px; padding:3px 6px; flex:none; }
+  .rozet.yuru { background:#fff; color:#374151; border:1px dashed #9ca3af; }
+  .kucuk { color:var(--muted); font-size:12px; }
+  .sekmeler { display:flex; gap:4px; margin-top:16px; border-bottom:1px solid var(--line); }
+  .sekmeler button { border:none; border-bottom:2px solid transparent; border-radius:0; padding:8px 10px; color:var(--muted); }
+  .sekmeler button.secili { color:var(--fg); border-bottom-color:var(--accent); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th, td { text-align:right; padding:7px 3px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover, tbody tr.secili { background:#eef2ff; }
+  .en-iyi { font-weight:700; color:#047857; }
+  .alt-liste .alt-oge { border:1px solid var(--line); border-radius:10px; padding:10px; margin-top:8px; cursor:pointer; }
+  .alt-liste .alt-oge:hover, .alt-liste .alt-oge.secili { border-color:#818cf8; background:#f5f7ff; }
+  .hatlar { margin-top:6px; display:flex; gap:4px; flex-wrap:wrap; }
+  .hatlar .rozet { min-width:auto; }
+  .canli button { white-space:nowrap; }
+  .canli { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; }
+  .aciklama { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  .ilce-etiket { font-size:11px; font-weight:600; color:#7b8790; letter-spacing:.3px; text-transform:uppercase;
+                 white-space:nowrap; transform:translate(-50%,-50%); text-shadow:0 0 3px #f4f1e8, 0 0 3px #f4f1e8; }
+  .cubuklar { margin-top:12px; }
+  .cubuklar .baslik { font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  .cubuk-satir { display:flex; align-items:center; gap:6px; font-size:12px; margin:3px 0; }
+  .cubuk-satir .ad { width:92px; flex:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cubuk-satir .iz { flex:1; height:12px; background:var(--soft); border-radius:3px; overflow:hidden; }
+  .cubuk-satir .iz div { height:100%; border-radius:3px; }
+  .cubuk-satir .deger { width:64px; flex:none; text-align:right; font-variant-numeric:tabular-nums; }
+  .lejant { position:absolute; bottom:24px; right:12px; z-index:500; background:#fff; padding:8px 10px; border-radius:8px;
+            box-shadow:0 2px 8px rgba(0,0,0,.2); font-size:12px; line-height:1.7; }
+  .lejant i { display:inline-block; width:18px; height:4px; vertical-align:middle; margin-right:6px; border-radius:2px; }
+</style>
+</head>
+<body>
+<div id="yukleniyor"><div class="kutu"><b id="yuk-baslik">Python yükleniyor…</b><div class="kucuk" id="yuk-detay" style="margin-top:6px">Rota hesabı tarayıcıda Pyodide ile çalışan Python koduyla yapılıyor. İlk açılış 10-20 saniye sürebilir.</div><div class="cubuk"><div id="yuk-cubuk"></div></div></div></div>
+<div id="uygulama">
+  <aside id="panel">
+    <h1>Rota <span>Bulucu</span></h1>
+    <div class="alt" id="altbaslik">İstanbul raylı sistem, metrobüs ve vapur ağı</div>
+
+    <div class="arama">
+      <span class="nokta" style="background:#16a34a"></span>
+      <input id="bas" placeholder="Nereden? (ör. kadı…)" autocomplete="off">
+      <div class="oneriler" id="bas-oneri"></div>
+    </div>
+    <div class="arama">
+      <span class="nokta" style="background:#dc2626"></span>
+      <input id="var" placeholder="Nereye? (ör. taks…)" autocomplete="off">
+      <div class="oneriler" id="var-oneri"></div>
+    </div>
+    <div class="satir">
+      <button id="degistir" title="Yer değiştir">⇅</button>
+      <select id="sirala" title="Alternatifleri sıralama ölçütü">
+        <option value="sure">En hızlı</option>
+        <option value="aktarma">En az aktarma</option>
+        <option value="durak">En az durak</option>
+      </select>
+      <button class="ana" id="bul">Rota bul</button>
+    </div>
+    <div class="ipucu">İpucu: Haritada bir durağa tıkla. İlk tık başlangıç, ikinci tık varış olur.</div>
+
+    <div id="sonuc"></div>
+  </aside>
+  <div id="harita"></div>
+</div>
+
+<script>
+"use strict";
+const RENK = {M1A:"#e3051b", M2:"#009640", M4:"#e6007e", M5:"#662d91", M6:"#c9a66b",
+              MARMARAY:"#7a7a7a", T1:"#0072bc", F1:"#8dc63f", METROBUS:"#f39200", VAPUR:"#00a0dc"};
+const HAT_ADI = {MARMARAY:"Marmaray", METROBUS:"Metrobüs", VAPUR:"Vapur"};
+const $ = (id) => document.getElementById(id);
+const kacis = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rozet = (hat) => `<span class="rozet" style="background:${RENK[hat]||"#333"}">${kacis(HAT_ADI[hat]||hat)}</span>`;
+
+// Harita
+const harita = L.map("harita", {zoomControl:true}).setView([41.02, 29.02], 12);
+const altliklar = {
+  "Sokak haritası": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                    {maxZoom:19, attribution:"Tiles &copy; Esri"}),
+  "Uydu görüntüsü": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                    {maxZoom:19, attribution:"Tiles &copy; Esri"}),
+  "OpenStreetMap":  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {maxZoom:19, attribution:"&copy; OpenStreetMap"}),
+};
+const YEREL = ["127.0.0.1", "localhost"].includes(location.hostname) && location.protocol.startsWith("http");
+// Çevrimdışı sokak haritası: dış karo sunucusu gerekmez. Kara/deniz (Natural Earth) + OpenStreetMap'ten
+// alınmış ana yollar ve ilçe sınırları, tarayıcıda vektör olarak çizilir (web/sokak.json).
+function cevrimdisiAltlik() {
+  const grup = L.layerGroup();
+  harita.createPane("altlik"); harita.getPane("altlik").style.zIndex = 250;
+  const tuval = L.canvas({padding:.3, pane:"altlik"});
+  const STIL = {otoyol:{color:"#d8c49a", weight:3.2}, anayol:{color:"#e4d7b4", weight:2.6},
+                birincil:{color:"#ffffff", weight:2.2}, ikincil:{color:"#ffffff", weight:1.3},
+                ilce:{color:"#9aa5ad", weight:1, dashArray:"4 4", fill:false}};
+  const kalinlik = (z) => Math.max(.5, (z - 9) / 3);
+  const katman = {kara:null, yol:null, ilce:null};
+  const etiketler = L.layerGroup();
+  const yenile = () => {
+    const z = harita.getZoom(), k = kalinlik(z);
+    if (katman.yol) katman.yol.setStyle(f => {
+      const st = STIL[f.properties.s], gizli = f.properties.s === "ikincil" && z < 13;
+      return {...st, weight: st.weight * k, opacity: gizli ? 0 : 1, lineCap:"round"};
+    });
+    if (z >= 11 && z <= 14) etiketler.addTo(grup); else grup.removeLayer(etiketler);
+  };
+  Promise.all([fetch("kara.json").then(r => r.json()), fetch("sokak.json").then(r => r.json())]).then(([kara, sokak]) => {
+    katman.kara = L.geoJSON(kara, {pane:"altlik", renderer:tuval, interactive:false,
+                                   style:{color:"#c9c2a8", weight:1, fillColor:"#f4f1e8", fillOpacity:1}});
+    const ilce = sokak.features.filter(f => f.properties.s === "ilce");
+    const yol = sokak.features.filter(f => f.properties.s !== "ilce");
+    katman.ilce = L.geoJSON(ilce, {pane:"altlik", renderer:tuval, interactive:false, style:STIL.ilce});
+    // ikincil yollar önce, otoyollar en üstte çizilsin
+    const sira = {ikincil:0, birincil:1, anayol:2, otoyol:3};
+    yol.sort((a, b) => sira[a.properties.s] - sira[b.properties.s]);
+    katman.yol = L.geoJSON(yol, {pane:"altlik", renderer:tuval, interactive:false});
+    for (const f of ilce) {
+      const [x, y] = f.properties.etiket;
+      L.marker([y, x], {interactive:false, pane:"altlik",
+        icon:L.divIcon({className:"ilce-etiket", html:kacis(f.properties.ad), iconSize:null})}).addTo(etiketler);
+    }
+    [katman.kara, katman.ilce, katman.yol].forEach(l => l.addTo(grup));
+    yenile();
+  }).catch(() => {});
+  harita.on("zoomend", yenile);
+  grup.getAttribution = () => "Yollar ve ilçe sınırları &copy; OpenStreetMap katkıcıları (ODbL) · Kıyı: Natural Earth";
+  return grup;
+}
+if (YEREL) {
+  altliklar["Çevrimdışı sokak haritası"] = cevrimdisiAltlik();
+  altliklar["Sokak haritası"].addTo(harita);
+  L.control.layers(altliklar, null, {collapsed:true}).addTo(harita);
+} else {
+  // İnternet sürümünde dış harita karoları yüklenemiyor, altlık sokak.json'dan çiziliyor.
+  cevrimdisiAltlik().addTo(harita);
+  harita.setMaxZoom(16);
+}
+
+const agKatmani = L.layerGroup().addTo(harita);
+const acilanKatmani = L.layerGroup().addTo(harita);
+const rotaKatmani = L.layerGroup().addTo(harita);
+let basIsaret = null, varIsaret = null;
+let AG = null, DUGUM = {}, SONUC = null, animasyon = null;
+
+// API: yerelde Python sunucusu, internette tarayıcıdaki Python (Pyodide)
+let pyCagir = null;
+function yukDurum(oran, detay) {
+  $("yuk-cubuk").style.width = Math.round(oran * 100) + "%";
+  if (detay) $("yuk-detay").textContent = detay;
+}
+function scriptYukle(src) {
+  return new Promise((ok, hata) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = hata; document.head.appendChild(s); });
+}
+async function pythonHazirla() {
+  $("yukleniyor").style.display = "flex";
+  yukDurum(0.05, "Pyodide (tarayıcıda çalışan Python) indiriliyor…");
+  await scriptYukle("pyodide/pyodide.js");
+  yukDurum(0.25);
+  // Standart kütüphane arşivi (zip) sayfa dosyası olarak sunulamadığı için base64 metin olarak geliyor; burada geri çözülüyor.
+  const b64 = await (await fetch("pyodide/python_stdlib.b64.txt")).text();
+  const ham = Uint8Array.from(atob(b64.trim()), c => c.charCodeAt(0));
+  const stdLibURL = URL.createObjectURL(new Blob([ham], {type: "application/zip"}));
+  yukDurum(0.45, "Python başlatılıyor…");
+  const py = await loadPyodide({indexURL: "pyodide/", stdLibURL});
+  yukDurum(0.75, "Rota Bulucu'nun Python dosyaları yükleniyor…");
+  py.FS.mkdirTree("/rota/rota_bulucu"); py.FS.mkdirTree("/rota/data");
+  // Rota Bulucu'nun Python dosyaları (rota_bulucu/*.py ve ağ verisi) tek bir JSON içinde geliyor
+  const kaynak = await (await fetch("python_kaynak.json")).json();
+  for (const [yol, metin] of Object.entries(kaynak)) py.FS.writeFile("/rota/" + yol, metin);
+  yukDurum(0.9, "İstanbul ağı graf olarak kuruluyor…");
+  py.runPython("import sys\nsys.path.insert(0, '/rota')\nfrom rota_bulucu.api import cagir_json");
+  pyCagir = py.globals.get("cagir_json");
+  yukDurum(1);
+  $("yukleniyor").style.display = "none";
+}
+async function api(yol, sorgu = {}) {
+  if (YEREL) {
+    const y = await fetch(yol + "?" + new URLSearchParams(sorgu));
+    return {ok: y.ok, veri: await y.json()};
+  }
+  const c = JSON.parse(pyCagir(yol, JSON.stringify(sorgu)));
+  return {ok: c.kod === 200, veri: c.govde};
+}
+
+const lejant = L.control({position:"bottomright"});
+lejant.onAdd = () => {
+  const d = L.DomUtil.create("div", "lejant");
+  d.innerHTML = Object.keys(RENK).map(h => `<div><i style="background:${RENK[h]}"></i>${HAT_ADI[h]||h}</div>`).join("");
+  return d;
+};
+lejant.addTo(harita);
+
+async function agiYukle() {
+  if (!YEREL) await pythonHazirla();
+  AG = (await api("/api/ag")).veri;
+  AG.dugumler.forEach(d => DUGUM[d.id] = d);
+  $("altbaslik").textContent = `İstanbul raylı sistem, metrobüs ve vapur ağı · ${AG.ozet.dugum} düğüm, ${AG.ozet.yonlu_kenar} yönlü kenar`;
+  agiCiz(false);
+}
+
+function agiCiz(soluk) {
+  agKatmani.clearLayers();
+  for (const k of AG.kenarlar) {
+    const a = DUGUM[k.a], b = DUGUM[k.b];
+    if (k.tur === "yuru") {
+      if (!soluk) L.polyline([[a.lat,a.lon],[b.lat,b.lon]], {color:"#111", weight:1, dashArray:"3", opacity:.6})
+                    .bindTooltip(`Yürüme: ${kacis(a.ad)} – ${kacis(b.ad)} (${k.sure_dk} dk)`).addTo(agKatmani);
+      continue;
+    }
+    L.polyline([[a.lat,a.lon],[b.lat,b.lon]], {color:RENK[k.hat], weight:soluk?3:5, opacity:soluk?.3:.85,
+               dashArray: k.hat==="VAPUR" ? "8" : null})
+      .bindTooltip(`${kacis(HAT_ADI[k.hat]||k.hat)}: ${kacis(a.ad)} – ${kacis(b.ad)} (${k.sure_dk} dk)`).addTo(agKatmani);
+  }
+  for (const d of AG.dugumler) {
+    L.circleMarker([d.lat,d.lon], {radius:soluk?3.5:5, color:RENK[d.hat], weight:2, fillColor:"#fff", fillOpacity:1,
+                   opacity:soluk?.55:1})
+      .bindTooltip(`<b>${kacis(d.ad)}</b> · ${kacis(HAT_ADI[d.hat]||d.hat)}`)
+      .on("click", () => haritadanSec(d.ad)).addTo(agKatmani);
+  }
+}
+
+// Durak seçimi
+let siradakiTik = "bas";
+function haritadanSec(ad) {
+  if (siradakiTik === "bas" || !$("bas").value) {
+    // yeni seçim başlıyor: eski varışı ve rotayı temizle
+    $("bas").value = ad; $("var").value = ""; siradakiTik = "var";
+    rotaKatmani.clearLayers(); acilanKatmani.clearLayers();
+    isaretleriGuncelle(); return;
+  }
+  $("var").value = ad; siradakiTik = "bas"; rotaBul();
+}
+
+function isaretleriGuncelle() {
+  const bul = (ad) => AG && AG.dugumler.find(d => d.ad === ad);
+  if (basIsaret) harita.removeLayer(basIsaret);
+  if (varIsaret) harita.removeLayer(varIsaret);
+  const b = bul($("bas").value), v = bul($("var").value);
+  const ikon = (renk) => L.divIcon({className:"", iconSize:[22,22], iconAnchor:[11,11],
+     html:`<div style="width:22px;height:22px;border-radius:50%;background:${renk};border:3px solid #fff;box-shadow:0 0 0 2px ${renk}"></div>`});
+  basIsaret = b ? L.marker([b.lat,b.lon], {icon:ikon("#16a34a"), zIndexOffset:1000}).bindTooltip("Başlangıç: "+kacis(b.ad)).addTo(harita) : null;
+  varIsaret = v ? L.marker([v.lat,v.lon], {icon:ikon("#dc2626"), zIndexOffset:1000}).bindTooltip("Varış: "+kacis(v.ad)).addTo(harita) : null;
+}
+
+function otomatikTamamla(alan) {
+  const input = $(alan), kutu = $(alan + "-oneri");
+  let zamanlayici = null, secim = -1, liste = [];
+  const kapat = () => { kutu.style.display = "none"; secim = -1; };
+  const sec = (ad) => { input.value = ad; kapat(); isaretleriGuncelle();
+                        if (alan === "bas") { siradakiTik = "var"; $("var").focus(); } else rotaBul(); };
+  const ciz = () => {
+    kutu.innerHTML = liste.map((ad, i) => `<div class="${i===secim?"aktif":""}" data-ad="${kacis(ad)}">${kacis(ad)}</div>`).join("");
+    kutu.style.display = liste.length ? "block" : "none";
+  };
+  input.addEventListener("input", () => {
+    clearTimeout(zamanlayici);
+    const q = input.value.trim();
+    if (!q) { kapat(); return; }
+    zamanlayici = setTimeout(async () => {
+      liste = (await api("/api/oneri", {q})).veri.oneriler;
+      secim = -1; ciz();
+    }, 120);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (kutu.style.display !== "block") { if (e.key === "Enter") rotaBul(); return; }
+    if (e.key === "ArrowDown") { secim = Math.min(secim + 1, liste.length - 1); ciz(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { secim = Math.max(secim - 1, 0); ciz(); e.preventDefault(); }
+    else if (e.key === "Enter") { sec(liste[Math.max(secim, 0)]); e.preventDefault(); }
+    else if (e.key === "Escape") kapat();
+  });
+  kutu.addEventListener("mousedown", (e) => { const d = e.target.closest("div[data-ad]"); if (d) { e.preventDefault(); sec(d.dataset.ad); } });
+  input.addEventListener("blur", () => setTimeout(kapat, 150));
+}
+otomatikTamamla("bas");
+otomatikTamamla("var");
+
+$("degistir").onclick = () => { [$("bas").value, $("var").value] = [$("var").value, $("bas").value]; isaretleriGuncelle();
+                                if ($("bas").value && $("var").value) rotaBul(); };
+$("bul").onclick = () => rotaBul();
+$("sirala").onchange = () => { if (SONUC) rotaBul(); };
+
+// Rota
+async function adiCoz(alan) {
+  const deger = $(alan).value.trim();
+  if (!deger) return null;
+  if (AG.dugumler.some(d => d.ad === deger)) return deger;
+  const o = (await api("/api/oneri", {q: deger})).veri.oneriler;
+  if (o.length) { $(alan).value = o[0]; return o[0]; }
+  return deger;
+}
+
+async function rotaBul() {
+  const bas = await adiCoz("bas"), varis = await adiCoz("var");
+  isaretleriGuncelle();
+  if (!bas || !varis) { $("sonuc").innerHTML = `<div class="hata">Başlangıç ve varış durağını seç.</div>`; return; }
+  const yanit = await api("/api/rota", {bas, var: varis, sirala: $("sirala").value});
+  const veri = yanit.veri;
+  if (!yanit.ok) { $("sonuc").innerHTML = `<div class="hata">${kacis(veri.hata)}</div>`; rotaKatmani.clearLayers(); return; }
+  SONUC = veri;
+  siradakiTik = "bas";   // sonraki harita tıklaması yeni bir başlangıç seçer
+  sonucuGoster();
+}
+
+function rotaCiz(rota, sigdir = true) {
+  rotaKatmani.clearLayers();
+  const sinirlar = [];
+  for (const b of rota.bacaklar) {
+    const pts = b.duraklar.map(d => [d.lat, d.lon]);
+    sinirlar.push(...pts);
+    if (b.tur === "yuru") {
+      L.polyline(pts, {color:"#111", weight:4, dashArray:"4 7"}).bindTooltip(`Yürü ~${Math.round(b.sure_dk)} dk`).addTo(rotaKatmani);
+    } else {
+      L.polyline(pts, {color:"#fff", weight:13, opacity:.9}).addTo(rotaKatmani);
+      L.polyline(pts, {color:RENK[b.hat], weight:8}).bindTooltip(
+        `${kacis(HAT_ADI[b.hat]||b.hat)}: ${kacis(b.duraklar[0].ad)} → ${kacis(b.duraklar.at(-1).ad)} (~${Math.round(b.sure_dk)} dk)`).addTo(rotaKatmani);
+      for (const d of b.duraklar)
+        L.circleMarker([d.lat,d.lon], {radius:4.5, color:RENK[b.hat], weight:2, fillColor:"#fff", fillOpacity:1})
+          .bindTooltip(kacis(d.ad)).addTo(rotaKatmani);
+    }
+  }
+  if (sigdir && sinirlar.length) harita.fitBounds(sinirlar, {padding:[50,50], maxZoom:13});
+}
+
+function adimlarHTML(rota) {
+  const ilk = rota.ilk_bekleme_dk > 0
+    ? `<li><span class="rozet yuru">Bekle</span><div>İlk araç için ortalama bekleme<div class="kucuk">~${rota.ilk_bekleme_dk} dk (sefer aralığının yarısı)</div></div></li>` : "";
+  return `<ul class="adimlar">` + ilk + rota.bacaklar.map(b => {
+    const a = b.duraklar[0], z = b.duraklar.at(-1);
+    if (b.tur === "yuru") {
+      const hat = (d) => kacis(HAT_ADI[d.hat] || d.hat);
+      const metin = a.ad === z.ad ? `${kacis(a.ad)}: ${hat(a)} → ${hat(z)} aktarması`
+                                  : `${kacis(a.ad)} → ${kacis(z.ad)} yürü`;
+      return `<li><span class="rozet yuru">Yürü</span><div>${metin}<div class="kucuk">~${Math.round(b.sure_dk)} dk (yürüme + sonraki aracı bekleme)</div></div></li>`;
+    }
+    const n = b.duraklar.length - 1;
+    return `<li>${rozet(b.hat)}<div><b>${kacis(a.ad)}</b> → <b>${kacis(z.ad)}</b>
+            <div class="kucuk">${n} durak, ~${Math.round(b.sure_dk)} dk</div></div></li>`;
+  }).join("") + `</ul>`;
+}
+
+let aktifSekme = "algoritmalar";
+function sonucuGoster() {
+  const r = SONUC.en_hizli;
+  agiCiz(true);
+  acilanKatmani.clearLayers();
+  rotaCiz(r);
+  $("sonuc").innerHTML = `
+    <div class="kart">
+      <div class="kucuk">EN HIZLI ROTA</div>
+      <div class="buyuk">~${Math.round(r.sure_dk)} dk</div>
+      <div class="ozet">${r.aktarma} aktarma · ${r.durak} durak</div>
+      ${adimlarHTML(r)}
+    </div>
+    <div class="sekmeler">
+      <button data-s="algoritmalar">Algoritmalar</button>
+      <button data-s="alternatifler">Alternatifler</button>
+    </div>
+    <div id="sekme-icerik"></div>`;
+  document.querySelectorAll(".sekmeler button").forEach(b => b.onclick = () => { aktifSekme = b.dataset.s; sekmeyiGoster(); });
+  sekmeyiGoster();
+}
+
+function sekmeyiGoster() {
+  document.querySelectorAll(".sekmeler button").forEach(b => b.classList.toggle("secili", b.dataset.s === aktifSekme));
+  if (aktifSekme === "algoritmalar") algoritmaSekmesi(); else alternatifSekmesi();
+}
+
+const ALG_RENK = ["#2563eb", "#d63a2f", "#059669", "#7c3aed"];
+function cubukGrafik(baslik, k, f, fmt) {
+  const enCok = Math.max(...k.map(f), 1e-9);
+  return `<div class="baslik">${baslik}</div>` + k.map((r, i) => `
+    <div class="cubuk-satir"><span class="ad" title="${kacis(r.algoritma)}">${kacis(r.algoritma.replace(/ \(.*\)/, ""))}</span>
+      <span class="iz"><div style="width:${(100 * f(r) / enCok).toFixed(1)}%;background:${ALG_RENK[i % 4]}"></div></span>
+      <span class="deger">${fmt(f(r))}</span></div>`).join("");
+}
+
+function algoritmaSekmesi() {
+  const k = SONUC.karsilastirma;
+  const enAz = (f) => Math.min(...k.map(f));
+  const hucre = (deger, f, fmt) => `<td class="${deger === enAz(f) ? "en-iyi" : ""}">${fmt(deger)}</td>`;
+  $("sekme-icerik").innerHTML = `
+    <table>
+      <thead><tr><th>Algoritma</th><th>Süre</th><th>Aktarma</th><th>Durak</th><th>Açılan</th><th>Çalışma</th></tr></thead>
+      <tbody>${k.map((r, i) => `<tr data-i="${i}">
+        <td>${kacis(r.algoritma)}</td>
+        ${hucre(r.sure_dk, x => x.sure_dk, v => v.toFixed(1) + " dk")}
+        ${hucre(r.aktarma, x => x.aktarma, v => v)}
+        ${hucre(r.durak, x => x.durak, v => v)}
+        ${hucre(r.acilan_dugum, x => x.acilan_dugum, v => v)}
+        <td>${r.calisma_ms.toFixed(2)} ms</td></tr>`).join("")}</tbody>
+    </table>
+    <div class="cubuklar">${cubukGrafik("Açılan düğüm sayısı (az olan iyi)", k, r => r.acilan_dugum, v => v)}
+      ${cubukGrafik("Çalışma süresi", k, r => r.calisma_ms, v => v.toFixed(2) + " ms")}
+      ${cubukGrafik("Bulunan rotanın süresi", k, r => r.sure_dk, v => v.toFixed(1) + " dk")}</div>
+    <div class="canli">
+      <button id="canlandir">Aramayı canlandır</button>
+      <span class="kucuk" id="canli-durum">Bir satıra tıkla: algoritmanın açtığı düğümler haritada görünür.</span>
+    </div>
+    <div class="aciklama">
+      <b>Dijkstra</b> ve <b>A*</b> en kısa süreyi bulur; A* hedefe doğru “kuş uçuşu” tahminle ilerlediği için daha az düğüm açar.
+      <b>BFS</b> süreye bakmaz, en az durağı bulur. <b>0-1 BFS</b> en az aktarmalı rotayı bulur.
+      Yeşil değerler o sütundaki en iyisidir.
+    </div>`;
+  let secili = 0;
+  const satirSec = (i, canlandir, acilanGoster = true) => {
+    secili = i;
+    document.querySelectorAll("tbody tr").forEach(tr => tr.classList.toggle("secili", +tr.dataset.i === i));
+    rotaCiz(k[i], false);
+    if (acilanGoster) acilanlariGoster(k[i], canlandir);
+  };
+  document.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => satirSec(+tr.dataset.i, false));
+  $("canlandir").onclick = () => satirSec(secili, true);
+  satirSec(0, false, false);
+}
+
+function acilanlariGoster(rota, canlandir) {
+  if (animasyon) { clearInterval(animasyon); animasyon = null; }
+  acilanKatmani.clearLayers();
+  const liste = rota.acilan || [];
+  const n = liste.length;
+  const renk = (i) => `hsl(${220 - 220 * i / Math.max(n - 1, 1)}, 85%, 50%)`;   // mavi (ilk) -> kırmızı (son)
+  const ekle = (i) => {
+    const d = DUGUM[liste[i]];
+    L.circleMarker([d.lat, d.lon], {radius:9, color:renk(i), weight:0, fillColor:renk(i), fillOpacity:.55})
+      .bindTooltip(`${i + 1}. açılan: ${kacis(d.ad)} (${kacis(d.hat)})`).addTo(acilanKatmani);
+  };
+  const durum = $("canli-durum");
+  if (!canlandir) {
+    for (let i = 0; i < n; i++) ekle(i);
+    if (durum) durum.textContent = `${rota.algoritma}: ${n} düğüm açıldı (mavi: ilk, kırmızı: son).`;
+    return;
+  }
+  let i = 0;
+  animasyon = setInterval(() => {
+    if (i >= n) { clearInterval(animasyon); animasyon = null; return; }
+    ekle(i++);
+    if (durum) durum.textContent = `${rota.algoritma}: ${i} / ${n} düğüm açıldı`;
+  }, Math.max(15, Math.min(80, 3000 / Math.max(n, 1))));
+}
+
+function alternatifSekmesi() {
+  if (animasyon) { clearInterval(animasyon); animasyon = null; }
+  acilanKatmani.clearLayers();
+  const ad = {sure:"süreye", aktarma:"aktarma sayısına", durak:"durak sayısına"}[SONUC.sirala];
+  $("sekme-icerik").innerHTML = `<div class="aciklama">Ceza yöntemiyle bulunan farklı rotalar, ${ad} göre <b>merge sort</b> ile sıralandı.</div>
+    <div class="alt-liste">${SONUC.alternatifler.map((r, i) => `
+      <div class="alt-oge" data-i="${i}">
+        <b>${i + 1}.</b> ~${Math.round(r.sure_dk)} dk · ${r.aktarma} aktarma · ${r.durak} durak
+        <div class="hatlar">${r.bacaklar.filter(b => b.tur === "yolculuk").map(b => rozet(b.hat)).join("")}</div>
+      </div>`).join("")}</div>`;
+  const sec = (i) => {
+    document.querySelectorAll(".alt-oge").forEach(o => o.classList.toggle("secili", +o.dataset.i === i));
+    rotaCiz(SONUC.alternatifler[i]);
+  };
+  document.querySelectorAll(".alt-oge").forEach(o => o.onclick = () => sec(+o.dataset.i));
+  sec(0);
+}
+
+agiYukle().then(() => {
+  // Adres çubuğundan da çalışır:  /?bas=Kadıköy&var=Taksim
+  const p = new URLSearchParams(location.search);
+  if (p.get("bas")) $("bas").value = p.get("bas");
+  if (p.get("var")) $("var").value = p.get("var");
+  if (p.get("bas") && p.get("var")) rotaBul(); else isaretleriGuncelle();
+}).catch((e) => {
+  $("yukleniyor").style.display = "none";
+  $("sonuc").innerHTML = YEREL
+    ? `<div class="hata">Sunucuya bağlanılamadı. Sayfayı <b>python web_arayuz.py</b> ile açtığından emin ol.</div>`
+    : `<div class="hata">Python yüklenemedi (${kacis(e && e.message || e)}). Sayfayı yenilemeyi dene.</div>`;
+});
+</script>
+</body>
+</html>
